@@ -1,0 +1,34 @@
+
+import React, { useMemo } from 'react';
+
+const Starfield: React.FC = () => {
+  const stars = useMemo(() => {
+    return Array.from({ length: 150 }).map((_, i) => ({
+      id: i,
+      top: `${Math.random() * 100}%`,
+      left: `${Math.random() * 100}%`,
+      size: `${Math.random() * 3}px`,
+      duration: `${2 + Math.random() * 5}s`,
+    }));
+  }, []);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {stars.map((star) => (
+        <div
+          key={star.id}
+          className="star"
+          style={{
+            top: star.top,
+            left: star.left,
+            width: star.size,
+            height: star.size,
+            '--duration': star.duration,
+          } as React.CSSProperties}
+        />
+      ))}
+    </div>
+  );
+};
+
+export default Starfield;
